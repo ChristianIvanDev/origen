@@ -266,7 +266,7 @@ function revisarPartes(producto: Producto, materiales: Material[], regla: Regla,
 function faltas(via: ResultadoVia): string {
   const t = via.pasos.filter((p) => p.veredicto === 'no_cumple' || p.veredicto === 'falta_dato').map((p) => p.titulo.toLowerCase());
   if (!t.length) return 'no cumple la regla específica';
-  return `falla ${t.length === 1 ? t[0] : `${t.slice(0, -1).join(', ')} y ${t.at(-1)}`}`;
+  return `no pasa ${t.length === 1 ? 'el paso' : 'los pasos'} de ${t.length === 1 ? t[0] : `${t.slice(0, -1).join(', ')} y ${t.at(-1)}`}`;
 }
 
 function sinDictamen(resumen: string, pasos: Paso[], regla: Regla | null = null, avisos: string[] = []): Dictamen {
@@ -349,7 +349,7 @@ export function evaluar(producto: Producto, materiales: Material[]): Dictamen {
     detalle: [
       `${cuenta(materiales.length, 'material', 'materiales')}: ${cuenta(materiales.length - noOrig.length, 'originario', 'originarios')} y ${cuenta(noOrig.length, 'no originario o de origen desconocido', 'no originarios o de origen desconocido')}.`,
       ...(deLaRegion.length
-        ? [`${deLaRegion.map((m) => `${m.descripcion} (${PAISES[m.pais]})`).join(', ')}: ${deLaRegion.length === 1 ? 'es originario de una Parte y cuenta' : 'son originarios de una Parte y cuentan'} como originario en la producción de esta mercancía (artículo 4.11.2).`]
+        ? [`${deLaRegion.map((m) => `${m.descripcion} (${PAISES[m.pais]})`).join(', ')}: ${deLaRegion.length === 1 ? 'es originario de una Parte y cuenta como originario' : 'son originarios de una Parte y cuentan como originarios'} en la producción de esta mercancía (artículo 4.11.2).`]
         : []),
       ...conRegional.map((m) => `${m.descripcion}: no es originario, pero ${m$(m.valorRegional ?? 0)} de su valor es procesamiento o material de la región y no entra al VMNO (artículos 4.5.5 y 4.11.3).`),
       ...(desconocidos.length ? [`${desconocidos.map((m) => m.descripcion).join(', ')}: de origen desconocido, ${desconocidos.length === 1 ? 'cuenta' : 'cuentan'} como no originario (artículo 4.5.2).`] : []),
