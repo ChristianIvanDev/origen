@@ -12,7 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -b",
-    "screenshots": "node scripts/screenshots.mjs"
+    "capturas": "node scripts/capturas.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

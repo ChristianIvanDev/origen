@@ -65,15 +65,19 @@ export function permitido(material: string, mercancia: string, regla: Regla, cam
   if (desde) return { ok: true, motivo: `La regla admite expresamente materiales de la ${textoRango(desde)}.` };
   const exc = cambio.excepto?.find((t) => dentro(material, t));
   if (exc) return { ok: false, motivo: `${f} está en la ${textoRango(exc)}, que la regla excluye.` };
-  const nombre = { capitulo: 'capítulo', partida: 'partida', subpartida: 'subpartida' }[cambio.nivel];
+  const [mismo, otro] = {
+    capitulo: ['el mismo capítulo', 'otro capítulo'],
+    partida: ['la misma partida', 'otra partida'],
+    subpartida: ['la misma subpartida', 'otra subpartida'],
+  }[cambio.nivel];
   if (cambio.alcance === 'fuera_grupo') {
     if (dentro(material, regla.rango)) return { ok: false, motivo: `${f} está dentro del grupo ${regla.etiqueta}; la regla pide venir de fuera de ese grupo.` };
     return { ok: true, motivo: `${f} viene de fuera del grupo ${regla.etiqueta}.` };
   }
   if (corte(material, cambio.nivel) === corte(mercancia, cambio.nivel)) {
-    return { ok: false, motivo: `${f} está en la misma ${nombre} que la mercancía (${formato(corte(mercancia, cambio.nivel))}).` };
+    return { ok: false, motivo: `${f} está en ${mismo} que la mercancía (${formato(corte(mercancia, cambio.nivel))}).` };
   }
-  return { ok: true, motivo: `${f} viene de otra ${nombre} (${formato(corte(material, cambio.nivel))}).` };
+  return { ok: true, motivo: `${f} viene de ${otro} (${formato(corte(material, cambio.nivel))}).` };
 }
 
 const ANEXO = (g: Regla) => `Anexo 4-B, Sección B, capítulo ${g.capitulo}, regla ${g.etiqueta}`;
@@ -134,7 +138,7 @@ function revisarVia(
       titulo: 'Cambio de clasificación arancelaria',
       veredicto: saltoOk ? 'cumple' : 'no_cumple',
       detalle: saltoOk
-        ? [revisados.length ? `Los ${revisados.length} materiales no originarios que se revisan cumplen el salto.` : 'No hay materiales no originarios que revisar.']
+        ? [revisados.length === 0 ? 'No hay materiales no originarios que revisar.' : revisados.length === 1 ? 'El material no originario que se revisa cumple el salto.' : `Los ${revisados.length} materiales no originarios que se revisan cumplen el salto.`]
         : fallan.map((r) => `${r.descripcion}: ${r.motivo}`),
       fundamento: `${ANEXO(regla)}; Sección A, inciso (d)`,
     });
@@ -345,10 +349,10 @@ export function evaluar(producto: Producto, materiales: Material[]): Dictamen {
     detalle: [
       `${cuenta(materiales.length, 'material', 'materiales')}: ${cuenta(materiales.length - noOrig.length, 'originario', 'originarios')} y ${cuenta(noOrig.length, 'no originario o de origen desconocido', 'no originarios o de origen desconocido')}.`,
       ...(deLaRegion.length
-        ? [`${deLaRegion.map((m) => `${m.descripcion} (${PAISES[m.pais]})`).join(', ')}: originarios de una Parte, cuentan como originarios aquí (artículo 4.11.2).`]
+        ? [`${deLaRegion.map((m) => `${m.descripcion} (${PAISES[m.pais]})`).join(', ')}: ${deLaRegion.length === 1 ? 'es originario de una Parte y cuenta' : 'son originarios de una Parte y cuentan'} como originario en la producción de esta mercancía (artículo 4.11.2).`]
         : []),
       ...conRegional.map((m) => `${m.descripcion}: no es originario, pero ${m$(m.valorRegional ?? 0)} de su valor es procesamiento o material de la región y no entra al VMNO (artículos 4.5.5 y 4.11.3).`),
-      ...(desconocidos.length ? [`${desconocidos.map((m) => m.descripcion).join(', ')}: origen desconocido, se tratan como no originarios (artículo 4.5.2).`] : []),
+      ...(desconocidos.length ? [`${desconocidos.map((m) => m.descripcion).join(', ')}: de origen desconocido, ${desconocidos.length === 1 ? 'cuenta' : 'cuentan'} como no originario (artículo 4.5.2).`] : []),
       `Valor de los materiales no originarios (VMNO): ${m$(vmno(materiales))}.`,
     ],
     fundamento: 'Artículos 4.5, 4.6 y 4.11',
