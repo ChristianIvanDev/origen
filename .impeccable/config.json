@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/styles.css"
+        ],
+        "createdAt": "2026-12-19T05:22:27.222Z",
+        "reason": "Revisión de diseño: .cita is a blockquote of the official treaty text; a left rule is the standard quotation convention, not a card accent"
+      }
+    ]
+  }
+}

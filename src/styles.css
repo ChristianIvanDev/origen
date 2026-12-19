@@ -401,21 +401,30 @@ input[aria-invalid='true'] {
 .material {
   padding: 10px 12px 10px;
   border: 1px solid var(--borde);
-  border-left: 3px solid var(--borde-fuerte);
   border-radius: 8px;
   background: var(--fondo);
 }
 
-.material.estado-originario {
-  border-left-color: var(--marca);
+/* El número del material lleva el color de su origen */
+.material .material__num {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--superficie-2);
 }
 
-.material.estado-no_originario {
-  border-left-color: var(--mal);
+.material.estado-originario .material__num {
+  background: var(--marca-suave);
+  color: var(--marca);
 }
 
-.material.estado-desconocido {
-  border-left-color: var(--dato);
+.material.estado-no_originario .material__num {
+  background: var(--mal-suave);
+  color: var(--mal);
+}
+
+.material.estado-desconocido .material__num {
+  background: var(--dato-suave);
+  color: var(--dato);
 }
 
 .material__cabeza {
