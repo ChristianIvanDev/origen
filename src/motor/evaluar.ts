@@ -29,6 +29,8 @@ export function porciento(n: number): string {
   return `${new Intl.NumberFormat('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n)} %`;
 }
 
+const cuenta = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
+
 const esNoOriginario = (m: Material) => m.estado !== 'originario';
 
 /** Valor que entra al VMNO: el no originario menos lo regional que lleva dentro (4.5.5, 4.11.3). */
@@ -256,6 +258,13 @@ function revisarPartes(producto: Producto, materiales: Material[], regla: Regla,
   return r;
 }
 
+/** Qué falló en una vía, en palabras: «falla el cambio de clasificación arancelaria y el de minimis». */
+function faltas(via: ResultadoVia): string {
+  const t = via.pasos.filter((p) => p.veredicto === 'no_cumple' || p.veredicto === 'falta_dato').map((p) => p.titulo.toLowerCase());
+  if (!t.length) return 'no cumple la regla específica';
+  return `falla ${t.length === 1 ? t[0] : `${t.slice(0, -1).join(', ')} y ${t.at(-1)}`}`;
+}
+
 function sinDictamen(resumen: string, pasos: Paso[], regla: Regla | null = null, avisos: string[] = []): Dictamen {
   return { originario: null, resumen, regla, fundamento: '', pasos, vias: [], viaElegida: null, avisos };
 }
@@ -334,7 +343,7 @@ export function evaluar(producto: Producto, materiales: Material[]): Dictamen {
     titulo: 'Materiales y acumulación',
     veredicto: 'info',
     detalle: [
-      `${materiales.length} materiales: ${materiales.length - noOrig.length} originarios y ${noOrig.length} no originarios o de origen desconocido.`,
+      `${cuenta(materiales.length, 'material', 'materiales')}: ${cuenta(materiales.length - noOrig.length, 'originario', 'originarios')} y ${cuenta(noOrig.length, 'no originario o de origen desconocido', 'no originarios o de origen desconocido')}.`,
       ...(deLaRegion.length
         ? [`${deLaRegion.map((m) => `${m.descripcion} (${PAISES[m.pais]})`).join(', ')}: originarios de una Parte, cuentan como originarios aquí (artículo 4.11.2).`]
         : []),
@@ -405,7 +414,10 @@ export function evaluar(producto: Producto, materiales: Material[]): Dictamen {
   }
   return {
     originario: false,
-    resumen: regla.alternativas.length > 1 ? 'No es originaria: no cumple ninguna de las vías de la regla.' : 'No es originaria: no cumple la regla específica.',
+    resumen:
+      regla.alternativas.length > 1
+        ? 'No es originaria: no cumple ninguna de las vías de la regla.'
+        : `No es originaria: ${faltas(vias[0])}.`,
     regla,
     fundamento: `Artículo 4.2; ${ANEXO(regla)}`,
     pasos,
