@@ -102,28 +102,6 @@ a {
   gap: 14px;
 }
 
-.marca__sello {
-  width: 44px;
-  height: 44px;
-  flex: none;
-  fill: var(--marca);
-}
-
-.marca__anillo {
-  fill: none;
-  stroke: var(--sobre-marca);
-  stroke-width: 3;
-  stroke-dasharray: 4 3;
-}
-
-.marca__palomita {
-  fill: none;
-  stroke: var(--sobre-marca);
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .marca h1 {
   margin: 0;
   font: 600 1.9rem/1 var(--serif);

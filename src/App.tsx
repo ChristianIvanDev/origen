@@ -77,11 +77,7 @@ export function App() {
     <>
       <header className="cabecera">
         <div className="marca">
-          <svg viewBox="0 0 64 64" aria-hidden="true" className="marca__sello">
-            <circle cx="32" cy="32" r="29" />
-            <circle cx="32" cy="32" r="22" className="marca__anillo" />
-            <path d="M22 33l7 7 14-15" className="marca__palomita" />
-          </svg>
+          <img className="marca__logo" src="favicon.svg" alt="" width="48" height="48" />
           <div>
             <h1>Origen</h1>
             <p>Reglas de origen del T-MEC, paso por paso y con su fundamento.</p>

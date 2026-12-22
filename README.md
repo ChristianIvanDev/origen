@@ -1,3 +1,5 @@
+<img src="public/favicon.svg" width="72" height="72" alt="">
+
 # Origen
 
 **Calculadora de reglas de origen del T-MEC.** Describes la mercancía con su fracción arancelaria y su lista de materiales (fracción, valor, país y si es originario), y Origen te dice si califica como originaria. Revisa el cambio de clasificación arancelaria de la regla específica, el valor de contenido regional por valor de transacción y por costo neto, el de minimis y la acumulación, y explica cada paso con el artículo o el anexo que lo fundamenta. El análisis se imprime o se guarda como PDF desde el navegador. Nada se sube a ningún lado.
