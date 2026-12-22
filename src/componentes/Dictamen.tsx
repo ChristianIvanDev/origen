@@ -101,6 +101,9 @@ function Via({ via, elegida, producto, abierta, onAlternar }: { via: ResultadoVi
   );
 }
 
+// La dirección solo se imprime en el sitio público: si Origen se sirve desde otro lugar, llevaría al lector a otra copia.
+const DIRECCION = import.meta.env.BASE_URL === '/origen/' ? ': christianivandev.github.io/origen' : '';
+
 export function DictamenVista({ producto, materiales, dictamen }: { producto: Producto; materiales: Material[]; dictamen: Dictamen }) {
   const [abiertas, setAbiertas] = useState<Record<string, boolean>>({});
   const { originario } = dictamen;
@@ -199,7 +202,7 @@ export function DictamenVista({ producto, materiales, dictamen }: { producto: Pr
         </div>
         <p className="nota">
           Herramienta informativa. No sustituye una certificación de origen ni la opinión de un agente aduanal. Reglas del anexo 4-B del T-MEC
-          (Sistema Armonizado 2017). Hecho con Origen: christianivandev.github.io/origen
+          (Sistema Armonizado 2017). Hecho con Origen{DIRECCION}
         </p>
       </section>
     </aside>
