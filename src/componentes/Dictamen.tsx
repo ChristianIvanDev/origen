@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { calcularVcr, dinero, porciento } from '../motor/evaluar';
 import { formato } from '../motor/fraccion';
 import type { CalculoVcr, Dictamen, Material, Paso, Producto, ResultadoVia, Veredicto } from '../motor/tipos';
+import { Deslizable } from './Deslizable';
 
 const ETIQUETA: Record<Veredicto, string> = {
   cumple: 'Cumple',
@@ -68,7 +69,7 @@ function Via({ via, elegida, producto, abierta, onAlternar }: { via: ResultadoVi
       </button>
       <div className="via__cuerpo">
         <Pasos pasos={via.pasos} />
-        <div className="tabla-envoltura">
+        <Deslizable nombre="Materiales en esta vía">
         <table className="tabla">
           <caption>Materiales en esta vía</caption>
           <thead>
@@ -95,7 +96,7 @@ function Via({ via, elegida, producto, abierta, onAlternar }: { via: ResultadoVi
             ))}
           </tbody>
         </table>
-        </div>
+        </Deslizable>
       </div>
     </section>
   );
@@ -182,7 +183,7 @@ export function DictamenVista({ producto, materiales, dictamen }: { producto: Pr
           {producto.costoNeto ? <><dt>Costo neto</dt><dd>{dinero(producto.costoNeto, producto.moneda)}</dd></> : null}
           {producto.costoTotal ? <><dt>Costo total</dt><dd>{dinero(producto.costoTotal, producto.moneda)}</dd></> : null}
         </dl>
-        <div className="tabla-envoltura">
+        <Deslizable nombre="Materiales del producto">
         <table className="tabla">
           <thead>
             <tr><th scope="col">Material</th><th scope="col">Fracción</th><th scope="col" className="num">Valor</th><th scope="col">País</th><th scope="col">Origen</th></tr>
@@ -199,7 +200,7 @@ export function DictamenVista({ producto, materiales, dictamen }: { producto: Pr
             ))}
           </tbody>
         </table>
-        </div>
+        </Deslizable>
         <p className="nota">
           Herramienta informativa. No sustituye una certificación de origen ni la opinión de un agente aduanal. Reglas del anexo 4-B del T-MEC
           (Sistema Armonizado 2017). Hecho con Origen{DIRECCION}
